@@ -1,0 +1,22 @@
+[
+  {
+    "date": null,
+    "type": "project",
+    "title": { "zh": "开发《课桌之外》", "en": "Developing Beyond the Desk" },
+    "text": {
+      "zh": "以中国高中教室为背景，尝试创作一款微缩世界 3D 冒险游戏。",
+      "en": "Experimenting with a miniature 3D adventure set in a Chinese high school classroom."
+    },
+    "project": "beyond-the-desk"
+  },
+  {
+    "date": null,
+    "type": "learning",
+    "title": { "zh": "探索交互式学习", "en": "Exploring interactive learning" },
+    "text": {
+      "zh": "尝试用 AI 开发交互式学习工具，关注区块链、密码学和分布式系统。",
+      "en": "Trying out AI to build learning tools for blockchain, cryptography and distributed systems."
+    },
+    "project": "interactive-learning"
+  }
+]
