@@ -1,0 +1,40 @@
+[
+  {
+    "id": "beyond-the-desk",
+    "title": { "zh": "课桌之外", "en": "Beyond the Desk" },
+    "status": { "zh": "开发中", "en": "In development" },
+    "description": {
+      "zh": "一个以中国高中教室为背景的微缩世界 3D 冒险游戏开发实验。",
+      "en": "An experiment in building a miniature 3D adventure game set in a Chinese high school classroom."
+    },
+    "motivation": null,
+    "process": [],
+    "images": [
+      {
+        "src": "assets/desk.webp",
+        "alt": { "zh": "阳光下的木质课桌椅、课本和笔筒", "en": "A sunlit wooden school desk and chair, books and a pencil cup" },
+        "caption": { "zh": "项目概念图，非游戏截图", "en": "Concept illustration, not a game screenshot" }
+      }
+    ],
+    "demo": null
+  },
+  {
+    "id": "interactive-learning",
+    "title": { "zh": "交互式学习实验", "en": "Interactive Learning Experiments" },
+    "status": { "zh": "探索中", "en": "Exploring" },
+    "description": {
+      "zh": "探索如何用交互式工具学习区块链、密码学与分布式系统。",
+      "en": "Exploring how interactive tools can help people learn about blockchain, cryptography and distributed systems."
+    },
+    "motivation": null,
+    "process": [],
+    "images": [
+      {
+        "src": "assets/blocks.webp",
+        "alt": { "zh": "悬浮的蓝色透明方块与相连的节点", "en": "Translucent blue blocks suspended among connected nodes" },
+        "caption": { "zh": "项目概念图，非工具界面", "en": "Concept illustration, not a product screenshot" }
+      }
+    ],
+    "demo": null
+  }
+]
