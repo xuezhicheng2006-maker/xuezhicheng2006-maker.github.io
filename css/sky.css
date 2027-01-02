@@ -1,0 +1,121 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  min-height: 330px;
+  overflow: hidden;
+  text-align: center;
+}
+.sky, .stars, .planet, .planet img, .clouds, .sunrise { position: absolute; inset: 0; }
+.sky { background: #000; z-index: -1; pointer-events: none; }
+.stars { transition: transform 2s ease-out; }
+.stars i {
+  position: absolute;
+  width: 1.4px;
+  height: 1.4px;
+  border-radius: 50%;
+  background: #e0e9f5;
+  opacity: .55;
+}
+.stars i:nth-child(3n) { background: #f8e1cd; width: 1.8px; height: 1.8px; }
+/* The horizon passes through 22% of the landscape plate, 20% in portrait. */
+.planet {
+  --rim: ellipse 182% 600% at 50% 622%;
+  inset: 56.8% -1% auto;
+  height: 41%;
+  transition: transform 2s ease-out;
+}
+.planet img { width: 100%; height: 100%; }
+.clouds {
+  background: url(../assets/horizon.webp) center / 100% 100%;
+  -webkit-mask-image: radial-gradient(var(--rim), black 97%, transparent 99.3%);
+  mask-image: radial-gradient(var(--rim), black 97%, transparent 99.3%);
+}
+.sunrise {
+  inset: 25.25% auto auto 69.86%;
+  transform: translate(-50%, -50%) rotate(4deg);
+  width: 36%;
+  height: 56%;
+  background:
+    radial-gradient(ellipse 5% 6%, #fff 10%, #ffdfb9de 38%, transparent),
+    radial-gradient(ellipse 39% 4%, #ffd1a381, transparent),
+    radial-gradient(ellipse 19% 29%, #ffbf8940, #ffbf8912 42%, transparent),
+    radial-gradient(ellipse 48% 46%, #f6b48518, transparent);
+}
+.hero-copy { position: absolute; top: 36.95%; width: 100%; }
+.hero h1 {
+  font-size: clamp(55px, 5.15vw, 124px);
+  font-weight: 186;
+  word-spacing: .04em;
+  line-height: 1;
+  margin-top: -.5em;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+.tagline {
+  margin: 2.55vh auto 0;
+  margin-top: 2.55svh;
+  font-weight: 335;
+  font-size: clamp(15px, 1.12vw, 24px);
+  letter-spacing: .57em;
+  padding-left: 1em;
+  line-height: 1.5;
+  color: #bec1c7;
+}
+.tagline:lang(en) { letter-spacing: .06em; padding: 0; font-size: clamp(15px, 1.1vw, 22px); }
+.descend {
+  position: absolute;
+  bottom: max(calc(6.3% - 22px),env(safe-area-inset-bottom));
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.descend svg { width: 21px; height: 21px; stroke-width: 1.35; }
+.descend:hover { transform: translateY(3px); }
+[data-theme="light"] .sky {
+  background: linear-gradient(#fafbfc, #dee5ed 43%, #a4b4c6 77%, #000 85%);
+}
+[data-theme="light"] .planet {
+  background: #000;
+  -webkit-mask-image: radial-gradient(var(--rim), black 99.94%, transparent 100.14%);
+  mask-image: radial-gradient(var(--rim), black 99.94%, transparent 100.14%);
+}
+[data-theme="light"] .tagline { color: #414957; }
+[data-theme="light"] .stars { display: none; }
+@media (max-aspect-ratio: 4/5) {
+  .planet { top: 55%; --rim: ellipse 220% 600% at 50% 620%; }
+  .clouds {
+    background-image: url(../assets/horizon-portrait.webp);
+  }
+  .sunrise { top: 23.7%; left: 74.55%; width: 68%; height: 40%; transform: translate(-50%, -50%) rotate(13deg); }
+  .stars i:nth-child(n+8) { display: none; }
+  .hero-copy { top: 35%; }
+  .hero h1 { font-size: min(11.5vw, 82px); font-weight: 190; }
+  .tagline { font-size: clamp(13px, 3.6vw, 18px); letter-spacing: .3em; padding-left: .3em; margin-top: 26px; }
+  .tagline:lang(en) { width: 82%; text-wrap: balance; font-size: 14px; line-height: 1.8; }
+}
+@media (max-height: 530px), (max-width: 600px) and (min-aspect-ratio: 4/5) {
+  .hero h1 { font-size: min(10vw, 12vh); }
+  .tagline, .tagline:lang(en) { font-size: min(3.5vw, 3.4vh); margin-top: 3vh; }
+  .hero-copy { top: 38%; }
+  .descend { bottom: env(safe-area-inset-bottom); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky { animation: appear 1.6s ease-out; }
+  .hero-copy, .descend { animation: appear 1.5s .15s both; }
+  .stars i { animation: twinkle 9s ease-in-out infinite alternate; }
+  .sunrise { animation: daylight 17s ease-in-out infinite alternate; }
+  .clouds { animation: drift 105s ease-in-out infinite alternate; }
+  .sky.paused * { animation-play-state: paused; }
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes daylight { from { opacity: .81; } to { opacity: 1; } }
+  @keyframes twinkle { from { opacity: .3; } to { opacity: .62; } }
+  @keyframes drift { to { transform: translateX(.85%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clouds { display: none; }
+}

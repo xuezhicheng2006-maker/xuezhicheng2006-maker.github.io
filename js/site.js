@@ -10,10 +10,6 @@ const navigation = [
   ['library', '书房', 'Library'], ['journey', '轨迹', 'Journey']
 ];
 const brand = link('index.html', 'brand', 'Consting Xue');
-const logo = new Image(40, 28);
-logo.src = 'assets/monogram.svg';
-logo.alt = '';
-brand.prepend(logo);
 const nav = el('nav');
 nav.id = 'navigation';
 const language = el('button', 'language');
@@ -43,7 +39,7 @@ function updateTheme() {
   theme.title = dark ? t('切换到浅色主题', 'Use light theme') : t('切换到深色主题', 'Use dark theme');
   theme.setAttribute('aria-label', theme.title);
   theme.replaceChildren(icon(dark ? 'sun' : 'moon'));
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#101113' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#000000' : '#ffffff';
 }
 
 function translate() {
@@ -58,7 +54,7 @@ function translate() {
   }));
   language.setAttribute('aria-label', t('EN · Switch to English', '中文 · 切换至中文'));
   language.lang = t('en', 'zh-CN');
-  language.replaceChildren(icon('globe'), t('EN', '中文'));
+  language.replaceChildren(t('EN', '中文'));
   topButton.replaceChildren(t('返回顶部', 'Back to top'), icon('up'));
   updateTheme();
   setMenu(header.classList.contains('open'));
@@ -106,6 +102,11 @@ topButton.addEventListener('click', event => {
   window.scrollTo({ top: 0 });
 });
 
+function updateHeader() {
+  header.classList.toggle('scrolled', scrollY > 12);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
 translate();
 await loadContent(page);
 showContent(page);

@@ -11,6 +11,11 @@
     "process": [],
     "images": [
       {
+        "src": "assets/classroom.webp",
+        "alt": { "zh": "微缩探险者站在阳光下的课桌上，身旁是铅笔和书本", "en": "A miniature explorer beside a pencil and books on a sunlit desk" },
+        "caption": { "zh": "项目概念图，非游戏截图", "en": "Concept illustration, not a game screenshot" }
+      },
+      {
         "src": "assets/desk.webp",
         "alt": { "zh": "阳光下的木质课桌椅、课本和笔筒", "en": "A sunlit wooden school desk and chair, books and a pencil cup" },
         "caption": { "zh": "项目概念图，非游戏截图", "en": "Concept illustration, not a game screenshot" }
@@ -29,6 +34,11 @@
     "motivation": null,
     "process": [],
     "images": [
+      {
+        "src": "assets/layers.webp",
+        "alt": { "zh": "透明玻璃层之间悬浮着银色方块", "en": "Silver cubes suspended between glass layers" },
+        "caption": { "zh": "项目概念图，非工具界面", "en": "Concept illustration, not a product screenshot" }
+      },
       {
         "src": "assets/blocks.webp",
         "alt": { "zh": "悬浮的蓝色透明方块与相连的节点", "en": "Translucent blue blocks suspended among connected nodes" },
