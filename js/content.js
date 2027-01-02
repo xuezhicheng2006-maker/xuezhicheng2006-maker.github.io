@@ -33,11 +33,12 @@ function metadata(title, summary) {
   document.querySelector('meta[property="og:url"]').content = url.href;
 }
 
-function projectCard(project) {
+function projectCard(project, index) {
   const cover = project.images[0];
   return link(detail('project', project.id), 'project-card',
     el('div', 'art', photo(cover.src, local(cover.alt))),
     el('div', 'card-copy',
+      el('span', 'number', String(index + 1).padStart(2, '0')),
       el('span', 'status', local(project.status)),
       el(byId('motto') ? 'h3' : 'h2', '', local(project.title), icon('arrow')),
       el('p', '', local(project.description))

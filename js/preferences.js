@@ -1,6 +1,7 @@
 // Apply saved preferences before first paint. Private browsing may disable storage.
+const root = document.documentElement;
+root.dataset.theme = 'dark';
 try {
-  const root = document.documentElement;
   if (localStorage.getItem('cx-language') === 'en') root.lang = 'en';
-  if (localStorage.getItem('cx-theme') === 'dark') root.dataset.theme = 'dark';
+  if (localStorage.getItem('cx-theme') === 'light') root.dataset.theme = 'light';
 } catch {}

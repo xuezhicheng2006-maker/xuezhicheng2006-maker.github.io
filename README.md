@@ -1,4 +1,4 @@
-# Consting Xue · 个人网站 V1.0
+# Consting Xue · The Unknown. · 个人网站 V2.0
 
 网站地址为 [xuezhicheng2006-maker.github.io](https://xuezhicheng2006-maker.github.io/)。网站使用 HTML、CSS 和原生 JavaScript，直接从本仓库根目录运行，无需安装项目依赖或构建。
 
@@ -62,7 +62,7 @@
 
 **作品**　复制 [projects.json](content/projects.json) 里的一条，修改编号、标题、状态和介绍。`motivation` 可从 `null` 改为 `{"zh":"创作动机","en":"Motivation"}`。`process` 是按段落排列的开发记录，例如 `[{"zh":"实际进展","en":"Progress"}]`。这些示例词请换成自己的内容。
 
-`images` 至少保留一张图，第一张兼作封面，推荐宽高比 8∶5。每张图有文件路径 `src`、供屏幕阅读器使用的描述 `alt` 和图片说明 `caption`。当前两张图是为网站创作的概念插画。提供真实演示后将 `demo` 由 `null` 改成带双引号的完整 HTTPS 网址，按钮才会出现。
+`images` 至少保留一张图，第一张兼作封面，推荐宽高比 8∶5。每张图有文件路径 `src`、供屏幕阅读器使用的描述 `alt` 和图片说明 `caption`。当前两个项目各有一张新封面和一张原有概念插画，详情页会显示两张图及其说明。提供真实演示后将 `demo` 由 `null` 改成带双引号的完整 HTTPS 网址，按钮才会出现。
 
 **书房**　`status` 可选 `planned`（准备阅读）、`reading`（在读）或 `finished`（已读）。`cover` 填图片路径或保留 `null` 使用文字封面。`date` 填真实阅读日期或 `null`。`review` 和 `notes` 分别沿用作品中创作动机和开发记录的格式。书名英文为界面译名。
 
@@ -78,6 +78,10 @@
 
 ## 版面与资源
 
-首页与自我介绍分别在 `index.html`、`about.html`。中文在正文中，英文在同一行的 `data-en` 属性里。头像位置使用 CX 字标。通用样式在 `css/site.css`，导航和语言切换在 `js/site.js`，内容展示逻辑在 `js/content.js`。主题与语言偏好只保存在访客自己的浏览器中。
+首页与自我介绍分别在 `index.html`、`about.html`。中文在正文中，英文在同一行的 `data-en` 属性里。默认深色，访客原先选择的浅色模式和语言偏好仍从浏览器本地读取。通用样式在 `css/site.css`，导航和语言切换在 `js/site.js`，内容展示逻辑在 `js/content.js`。
 
-首页地球的陆地轮廓源自 [Natural Earth](https://www.naturalearthdata.com/) 公共领域地图数据，经 world-atlas 获取后离线绘制。图片、图标和脚本都由本站提供，没有广告、分析脚本或远程字体。
+首页场景由 `css/sky.css` 和 `js/sky.js` 控制。横屏、竖屏分别使用 `horizon.webp` 和 `horizon-portrait.webp`，按屏幕比例加载一种。云层复用同一张纹理。视差仅用于支持悬停的精细指针设备。首页离开视口或页面隐藏时暂停动画，开启系统减少动态效果后使用静态构图。
+
+行星纹理和两张作品新封面（`classroom.webp`、`layers.webp`）均为本次设计生成的原创素材。分享卡片使用首页渲染图。旧版 `world.webp` 保留在仓库，陆地轮廓源自 [Natural Earth](https://www.naturalearthdata.com/) 公共领域地图数据。
+
+Montserrat 拉丁字符与 Noto Sans SC 界面中文子集来自 Fontsource，授权见 [Montserrat OFL](assets/fonts/montserrat-OFL.txt) 与 [Noto Sans SC OFL](assets/fonts/noto-sans-sc-OFL.txt)。新增文字缺少的字形由系统字体补足。图片、字体、图标和脚本都由本站提供，无需远程服务。
